@@ -1,0 +1,6 @@
+# Copia este archivo a config.local.yaml y ajusta las rutas de TU PC (o usa las variables de entorno).
+# Si tus carpetas ya están una junto a otra (selector-bilbao, proyecto20x, bilbao-hackathon, bilbao-vault-publico) no hace falta.
+rutas:
+  proyecto: D:/repos/maquina-referentes-30x      # solo si no usas el submódulo vendor/
+  posts_csv: D:/datos/bilbao-hackathon/bilbao-hackathon/posts.csv
+  vault_videos: D:/datos/bilbao-vault-publico/andresbilbao-contenido/videos

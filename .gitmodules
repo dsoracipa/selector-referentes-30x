@@ -1,0 +1,3 @@
+[submodule "vendor/maquina-referentes-30x"]
+	path = vendor/maquina-referentes-30x
+	url = https://github.com/dsoracipa/maquina-referentes-30x

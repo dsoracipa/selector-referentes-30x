@@ -1,0 +1,74 @@
+{
+  "nombre": "Andrés Bilbao",
+  "cuenta": "@andresbilbao",
+  "quien_es": "Cofundador de Rappi y de 30X (información pública). Caleño (de Cali, Colombia). Conduce el podcast 30X by Andrés Bilbao (YouTube y Spotify).",
+  "origen": "Caleño. Su español es colombiano (de Cali), no rioplatense ni argentino.",
+  "tema_objetivo": "comunicación y persuasión (cercanos: manejo de objeciones, negociación, liderazgo, mentalidad)",
+  "audiencia": "general y profesional en Latam",
+  "mundo_de_andres": {
+    "descripcion": "El mundo de sus videos son los negocios y el trabajo: reuniones, el jefe, el equipo, clientes, inversionistas, negociar un salario, vender, pedir un aumento, una entrevista de trabajo, un cofundador, una junta directiva. Los ejemplos salen de ahí, nunca de comprar un carro, una casa, un celular o ir a un restaurante.",
+    "palabras_permitidas": ["negocio", "negocios", "jefe", "reunion", "reuniones", "cliente", "clientes", "inversionista",
+                            "inversionistas", "salario", "equipo", "empresa", "vendedor", "venta", "ventas", "precio",
+                            "oferta", "contrato", "trabajo", "negociacion", "negociar", "socio", "cofundador",
+                            "entrevista", "presupuesto", "descuento", "propuesta", "fundador", "startup", "aumento"]
+  },
+  "formato_propio": "monólogo a cámara, él solo, hablando directo. Edición simple con subtítulos y texto en pantalla.",
+  "voz": {
+    "tratamiento": "voseo caleño mezclado con tuteo (vos respondés / tú puedes). Se conserva tal cual. Es colombiano: NO es rioplatense, así que sin 'che', 'boludo', 'pibe', 'laburo', 'quilombo', 'guita'.",
+    "rasgos": [
+      "coloquial y directo, frases cortas",
+      "usa 'reglitas', 'superfacilito', 'de una', 'me salen divinas', 'ni por berraco'",
+      "pregunta y se responde él mismo ('¿Qué es sucinto? Cortico.')",
+      "numera con 'Regla número uno', 'Primera', 'Segunda'",
+      "explica el porqué desde el cerebro de la otra persona",
+      "a veces el video demuestra la técnica que enseña"
+    ],
+    "cierres_que_usa": ["guardá este video y seguinos", "seguinos si querés seguir aprendiendo"],
+    "marcadores_rioplatenses_prohibidos": ["che", "boludo", "boluda", "pibe", "pibes", "laburo", "laburar", "laburás",
+                                           "quilombo", "guita", "bondi", "morfar", "chabón", "pelotudo", "ñoño"]
+  },
+  "puede_hacer": [
+    "grabar a cámara con el celular, solo",
+    "texto en pantalla y subtítulos (edición simple)",
+    "decir frases de ejemplo hablando",
+    "mencionar de forma general que ha vivido estas situaciones como cofundador de Rappi y 30X"
+  ],
+  "no_inventar": [
+    "cifras, fechas, nombres de personas o empresas concretas de su experiencia",
+    "anécdotas con detalles que no estén en su perfil público",
+    "otras personas, tomas, animaciones o recursos que no estén en el original o que él no pueda hacer solo"
+  ],
+  "cta_permitido": ["seguinos", "guardá este video y seguinos", "sin CTA"],
+  "cta_prohibido": "Nunca 'comenta X palabra' ni vender un programa o curso.",
+  "recetas_que_ganan": {
+    "fuente": "análisis de Daniel sobre sus posts (_explorar_rasgos.py) y rasgos de selector-bilbao",
+    "lista": [
+      "número en la primera frase ('3 cosas que...') duplica compartidos",
+      "hook de promesa o negación de mito rinde más",
+      "tono divulgativo-profundo y audiencia general rinden más que nicho 'fundadores'",
+      "el contenido que vende (programas, 'comenta X') rinde la mitad",
+      "CTA 'seguir' o sin CTA rinde mejor"
+    ]
+  },
+  "vocabulario_rasgos": {
+    "fuente": "valores que aparecen en las notas del vault de Andrés (ranking.csv); el análisis nuevo usa ESTOS, no el de gimnasio",
+    "hook_tipo": ["afirmación-provocadora", "pregunta-directa", "promesa", "enumeración-primera-persona", "historia-personal",
+                  "negación-de-mito", "comparación", "dato-sorpresa", "enumeración-de-comportamientos"],
+    "estructura": ["anécdota-con-lección", "argumento-con-datos", "lista-de-tips", "checklist-de-comportamientos",
+                   "historia-problema-solución", "contraste-antes-después", "enumeración", "pregunta-respuesta-con-datos", "rant"],
+    "tono": ["motivacional-directo", "coloquial-intenso", "divulgativo-profundo", "reflexivo", "vulnerable", "técnico",
+             "provocador", "irónico"],
+    "enfoque": ["prescriptivo", "promocional", "storytelling", "educativo", "opinión", "provocador", "entrevista", "reflexivo",
+                "crítica"],
+    "audiencia": ["fundadores", "general", "jóvenes-emprendedores", "empleados-corporativos", "vendedores",
+                  "ejecutivos-c-level"],
+    "cta_tipo": ["seguir", "comentar-palabra", "silencio", "link-en-comentario", "dm-por-comentario", "link-en-bio", "comprar"],
+    "emotividad": ["alta", "media", "baja"]
+  },
+  "ejemplos_de_voz": [
+    "Alguien te hace una pregunta, vos respondés con precisión y sucinto. ¿Qué es sucinto? Cortico. Solo lo que te preguntaron.",
+    "Para cualquier cosa que vayas a comunicar, vos primero le decís a la gente qué vas a contarle, después les contás el cuento y después sintetizás.",
+    "Si te quedás callado, comunicás que la palabra de la otra persona era más importante que la tuya. En los dos casos salís más pequeño de lo que entraste.",
+    "Y antes de que te cuente la tercera, guardá este video y seguinos porque esta cambia totalmente tu presencia."
+  ]
+}

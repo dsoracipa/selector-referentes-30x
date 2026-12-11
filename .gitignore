@@ -1,0 +1,13 @@
+.env
+config.local.yaml
+__pycache__/
+*.pyc
+.pytest_cache/
+salida/
+fase2/estado/
+# datos de 30X (por si alguien los copia dentro del repo)
+posts.csv
+bilbao-hackathon/
+bilbao-vault-publico/
+# exploración personal; sus cálculos ya están en fase1/calculo.py
+_explorar_rasgos.py

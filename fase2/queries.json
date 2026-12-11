@@ -1,0 +1,20 @@
+{
+  "nota": "Español primero: la pasada Latam de YouTubeSource toma las primeras queries de la lista (CO, MX, AR, CL). Las semillas.json tenían títulos cortados ('Responde solo lo que te preguntan para'); aquí van frases de búsqueda reales, con el estilo que rinde (número en la primera frase, promesa, error común).",
+  "queries": [
+    "3 frases que te hacen sonar más profesional",
+    "cómo responder cuando te interrumpen",
+    "manejo de objeciones ventas",
+    "cómo hablar con autoridad",
+    "técnicas de persuasión psicología",
+    "errores al comunicar que te restan autoridad",
+    "cómo negociar tips",
+    "comunicación efectiva liderazgo",
+    "how to speak with authority",
+    "communication tips shorts",
+    "persuasion psychology",
+    "negotiation tactics",
+    "how to handle objections",
+    "3 phrases that make you sound smart",
+    "stop saying this at work communication"
+  ]
+}

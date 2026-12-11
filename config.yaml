@@ -1,0 +1,190 @@
+# Configuración del selector. Todo número que usa el cálculo vive aquí.
+
+# Rutas (las resuelve rutas.py). Orden: variable de entorno > config.local.yaml > estos valores.
+# Una ruta relativa se cuenta desde esta carpeta (selector-bilbao). Variables: PROYECTO20X_DIR, BILBAO_POSTS_CSV,
+# BILBAO_VAULT_VIDEOS, BILBAO_ENV_FILE, BILBAO_SALIDA.
+# Ejemplo para otro PC, en config.local.yaml (no se comparte):
+#   rutas:
+#     proyecto: D:/repos/proyecto20x
+#     posts_csv: D:/datos/bilbao-hackathon/posts.csv
+#     vault_videos: D:/datos/bilbao-vault-publico/andresbilbao-contenido/videos
+rutas:
+  proyecto: vendor/maquina-referentes-30x
+  posts_csv: ../bilbao-hackathon/bilbao-hackathon/posts.csv
+  vault_videos: ../bilbao-vault-publico/andresbilbao-contenido/videos
+  salida: salida
+
+filtro:
+  aparece_bilbao: [bilbao]        # agrega "ambiguous" aquí para incluirlos (apagado por defecto)
+  tipo: VIDEO
+
+limpieza:
+  dias_maduracion: 14             # menos de N días respecto al post más reciente => en_maduracion.csv
+  minimo_vistas: null             # null = usar el percentil de abajo; o un número fijo
+  minimo_vistas_percentil: 25
+  reposts:
+    caracteres: 80                # primeros N caracteres de la transcripción normalizada
+    minimo_caracteres: 40         # transcripciones más cortas no se agrupan (demasiado genéricas)
+    similitud: 0.90               # 0-1 (difflib.SequenceMatcher) para considerar dos videos el mismo
+
+# Peso de cada señal en el puntaje (suma 1.0). Si falta una señal en un video,
+# se re-normaliza con las que sí tiene.
+pesos:
+  alcance_ajustado: 0.25
+  compartidos: 0.20
+  guardados: 0.15
+  retencion: 0.15
+  gancho: 0.10
+  likes: 0.10
+  comentarios: 0.05
+
+alcance_ajustado:
+  ventana_dias: 30                # mediana de vistas de la cuenta en ±N días
+  minimo_vecinos: 5               # si hay menos, se usa la mediana global
+
+comentarios:
+  factor_pide_comentar: 0.5       # castigo a la tasa de comentarios si el caption los pide
+  cta_tipos_vault: [comentar-palabra, dm-por-comentario]   # también cuenta como "pide comentar"
+  patrones_caption:               # regex sobre el caption sin tildes y en minúsculas
+    - '\bcomenta(r|me|nos|lo)?\b'
+    - '\bcomenten\b'
+    - '\bcomente\b'
+    - '\bescrib(e|i|inos|enos|an|ime|eme)\b.{0,80}\bcomentario'
+    - '\b(dime|cuentame|cuentanos|respondeme|responde|dejanos|deja)\b.{0,60}\bcomentario'
+    - '\bcomentame\b'
+    - '\bpon(e|ele|es)?\b.{0,40}\ben (los )?comentarios\b'
+
+etiquetas:
+  viral_completo:                 # alcance Y calidad altos
+    alcance_pct_min: 75
+    calidad_pct_min: 60
+  joya_escondida:                 # calidad en el top 25 % pero alcance bajo la mediana
+    calidad_pct_min: 75
+    alcance_pct_max: 50
+  inflado_por_comentarios:        # comentarios altos (sin castigo) + caption que los pide + resto bajo
+    comentarios_pct_min: 80
+    resto_pct_max: 40
+
+rasgos:
+  columnas: [formato, duración_tier, enfoque, objetivo, tono, audiencia, cta_tipo,
+             hook_tipo, estructura, emotividad, menciona_programa]   # del vault
+  calculados: [numero_primera_frase, vende]   # los calcula el código (calculo.py), no el vault
+  top_fraccion: 0.20
+  minimo_n: 5                     # "confiable" solo si hay >= N videos con y sin el rasgo
+
+# Videos que venden (A): se marcan en ranking.csv (vende, vende_motivo) y no entran a mejores_videos.
+# Basta UNA de estas señales.
+ventas:
+  programas_ignorar: [ninguno, otro]   # menciona_programa con cualquier otro valor => vende
+  cta_tipos: [comentar-palabra, dm-por-comentario, link-en-bio, link-en-comentario, comprar]
+  objetivos: [vender-programa]
+  enfoques: [promocional]
+  formatos: [promocional-directo, anuncio]
+  patrones_texto:                 # regex sobre caption + CTA literal, sin tildes y en minúsculas
+    - '\bcomenta(r|me|nos)?\s+[«"''‘“]?\w+[»"''’”]?\s+(y|para)\b'    # "Comenta CLUB y te mandamos..."
+    - '\baplic(a|ar|ad)\s+(a|al|ya|ahora|aqui)\b.{0,60}\b(30x|programa|fellowship|inmersivo|next|club|cohorte|cupos?)\b'
+    - '\b(inscrib\w*|inscripcion(es)?|cupos?|cohorte|preventa)\b'
+    - '\blink en (la )?(bio|biografia|perfil)\b'
+    - '\blink en (el |los )?(primer )?comentarios?\b'
+    - '\bprograma (de )?30x\b'
+    - '\b(inmersivo|fellowship|sales machine|ai for executives|hardcore ai)\b'
+
+# Número en la primera frase (C): dígito o número en palabras ('3 cosas', 'tres frases') en las primeras
+# `max_palabras` palabras de la primera frase de la transcripción (si no hay, del título).
+numero_primera_frase:
+  max_palabras: 15
+
+# Ángulos del mejor tema (B): términos y bigramas más sobre-representados en título + caption + insights
+# de sus mejores videos (los que no venden) frente al resto del catálogo que no vende.
+angulos:
+  mejores_fraccion: 0.5           # "mejores" = la mitad de arriba del tema por puntaje
+  minimo_docs: 2                  # el término debe salir en >= N de los mejores
+  minimo_z: 1.64                  # z del log-odds suavizado (95 % de confianza de un solo lado)
+  unigramas: 15
+  bigramas: 8
+  referencias_cercania: 10        # videos del tema que se guardan como referencia para la cercanía (H)
+  stopwords_extra: [seguinos, seguime, guarda, guardar, video, videos, tips, tres, frases, comunicacion, comunicar,
+                    comunicarte, persuasion, mensaje, andres, bilbao, vale, pena, contamos, aprender, aprendiendo,
+                    contarte, compartir, comparte, compartis, queres, tenes, quieres, ejemplo, frase, comunica, comunican,
+                    cambia, quedan]
+  plantillas_busqueda:            # {a} = ángulo; arman las búsquedas nuevas en español
+    - "{a} comunicación"
+    - "{a} negociación"
+    - "{a} liderazgo"
+    - "{a} persuasión"
+  busquedas_maximo: 10
+
+temas:
+  excluir: [otro]
+  minimo_videos: 10
+  top_fraccion: 0.20
+  # indice = peso_puntaje*puntaje_mediano + peso_top*%top20 + peso_consistencia*consistencia
+  # consistencia = max(0, 100 - rango_intercuartil_del_puntaje)
+  indice: {puntaje_mediano: 0.5, pct_top: 0.3, consistencia: 0.2}
+  bootstrap: {remuestreos: 2000, semilla: 7}
+  margen:                         # lectura del margen entre #1 y #2 (prob. de que #1 gane al remuestrear)
+    claro: 0.90
+    moderado: 0.70
+  semillas_cuantos: 4             # mejor tema + 3 siguientes
+  mejores_videos: 5
+  busquedas: {minimo: 8, maximo: 12}
+
+# Traducción manual de temas (para generar búsquedas en inglés sin IA). Lo que no esté aquí
+# solo genera búsquedas en español.
+tema_en:
+  inteligencia-artificial: artificial intelligence
+  mentalidad: mindset
+  emprendimiento: entrepreneurship
+  máquina-de-ventas: sales machine
+  comunicación-y-persuasión: communication and persuasion
+  escalar-una-empresa: scaling a business
+  liderazgo-de-equipos: team leadership
+  reclutamiento-y-talento: hiring and talent
+  estrategia-de-contenido: content strategy
+  levantamiento-de-capital: raising capital
+  modelo-de-negocio: business model
+  aprender-y-estudiar: learning and studying
+  negociación: negotiation
+  educación-de-hijos: parenting
+  posicionamiento-y-marca-personal: personal branding
+  crecimiento-personal: personal growth
+  cultura-y-equipos: team culture
+  productividad: productivity
+  hábitos-y-disciplina: habits and discipline
+  diáspora-venezolana: venezuelan diaspora
+  toma-de-decisiones: decision making
+  estrategia-de-producto: product strategy
+  regulación-tecnológica: tech regulation
+  startups: startups
+  ventas: sales
+  liderazgo: leadership
+  negocios: business
+  chatgpt: chatgpt
+  podcast: podcast
+  startup: startup
+  founder: founder
+  inversión: investing
+  cofundadores: cofounders
+  tracción: traction
+  contratación-de-vendedores: hiring salespeople
+  marketing: marketing
+  finanzas: finance
+  trabajo: work
+  comunicacion: communication
+  inteligenciaartificial: artificial intelligence
+  escalabilidad: scalability
+  mentalidademprendedora: entrepreneur mindset
+  influencia: influence
+  ai: ai
+  aprendizaje-continuo: continuous learning
+  cultura-de-equipo: team culture
+  alto-desempeño: high performance
+  manejo-de-objeciones: handling objections
+  agentes-de-ia: ai agents
+  cultura-organizacional: organizational culture
+  resiliencia: resilience
+  networking: networking
+  marca-personal: personal branding
+  humor: humor
+  autoconocimiento: self awareness
+  contratación-de-talento: hiring talent

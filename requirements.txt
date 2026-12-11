@@ -1,0 +1,11 @@
+# Lo que hace falta ENCIMA de una copia de proyecto20x (Python 3.12). Instala con:  pip install -r requirements.txt
+# No hace falta streamlit ni psycopg (no se usa Supabase ni el panel).
+pyyaml>=6.0
+pandas>=2.0
+numpy>=1.26
+python-dotenv>=1.0.0
+tenacity>=8.2.0
+isodate>=0.6.1
+google-genai>=1.0.0
+google-api-python-client>=2.0.0
+pytest>=8.0
