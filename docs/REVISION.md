@@ -54,6 +54,10 @@ Comandos de corrida verificados tras reorganizar:
 
 ## Repo
 
-Ver la sección siguiente, completada tras el push.
+https://github.com/dsoracipa/selector-referentes-andres-30x (privado, rama main). Se creó con gh repo create --private; no se invitó a nadie.
 
 ## Entrega
+
+Commit subido con el código y los docs: `ee56bc23e161f24083c7b1ed2676d2a196a24df2`. Un segundo commit solo agrega este bloque a REVISION.md. Submódulo fijado a `4984d2cf4df405b58a6f03bfceaa95f9e101fd02`.
+
+El `git push` común falló sin ventana por falta de credenciales de git; se subió con `git -c credential.helper= -c "credential.helper=!gh auth git-credential" push -u origin main` (usa la sesión de `gh`).
